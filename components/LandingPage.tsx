@@ -225,25 +225,25 @@ export function LandingPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: 'Understanding Anxiety: A Complete Guide',
-                excerpt: 'Learn about the different types of anxiety, their causes, and effective coping strategies.',
-                author: 'Dr. Sarah Johnson',
+                title: 'Understanding Anxiety in Indian Context',
+                excerpt: 'Learn about anxiety disorders prevalent in India and cultural factors affecting mental health.',
+                author: 'Dr. Priya Sharma',
                 readTime: '8 min read',
                 category: 'Anxiety & Stress',
                 image: 'bg-gradient-to-r from-red-500 to-pink-500'
               },
               {
-                title: 'The Power of Mindfulness Meditation',
-                excerpt: 'Discover how mindfulness meditation can transform your mental health and bring peace.',
-                author: 'Michael Chen',
+                title: 'Ancient Indian Meditation Techniques',
+                excerpt: 'Discover traditional Indian meditation practices like Vipassana and Yoga Nidra.',
+                author: 'Dr. Rajesh Kumar',
                 readTime: '6 min read',
                 category: 'Mindfulness',
                 image: 'bg-gradient-to-r from-green-500 to-emerald-500'
               },
               {
-                title: 'Building Healthy Relationships',
-                excerpt: 'Learn the essential skills for maintaining healthy, fulfilling relationships.',
-                author: 'Dr. Emily Rodriguez',
+                title: 'Navigating Indian Family Dynamics',
+                excerpt: 'Learn how to maintain healthy relationships in Indian households and joint families.',
+                author: 'Dr. Anjali Mehta',
                 readTime: '10 min read',
                 category: 'Relationships',
                 image: 'bg-gradient-to-r from-blue-500 to-indigo-500'
@@ -317,32 +317,32 @@ export function LandingPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                name: 'Dr. Sarah Johnson',
-                title: 'Licensed Clinical Psychologist',
+                name: 'Dr. Priya Sharma',
+                title: 'Clinical Psychologist',
                 specializations: ['Anxiety Disorders', 'Depression', 'Trauma & PTSD'],
                 rating: 4.9,
                 reviewCount: 156,
-                price: 150,
+                price: 2500,
                 experience: 12,
                 verified: true
               },
               {
-                name: 'Michael Chen',
-                title: 'Licensed Marriage and Family Therapist',
+                name: 'Dr. Rajesh Kumar',
+                title: 'Marriage and Family Therapist',
                 specializations: ['Relationship Issues', 'Couples Therapy', 'Family Therapy'],
                 rating: 4.8,
                 reviewCount: 98,
-                price: 120,
+                price: 2000,
                 experience: 8,
                 verified: true
               },
               {
-                name: 'Dr. Emily Rodriguez',
-                title: 'Licensed Clinical Social Worker',
-                specializations: ['Trauma & PTSD', 'Grief & Loss', 'LGBTQ+ Issues'],
+                name: 'Dr. Anjali Mehta',
+                title: 'Clinical Social Worker',
+                specializations: ['Trauma & PTSD', 'Grief & Loss', 'Women\'s Issues'],
                 rating: 4.9,
                 reviewCount: 203,
-                price: 140,
+                price: 2200,
                 experience: 15,
                 verified: true
               }
@@ -398,7 +398,7 @@ export function LandingPage() {
                       <div className="flex items-center space-x-4 text-sm text-gray-600">
                         <div className="flex items-center">
                           <DollarSign className="h-4 w-4 mr-1" />
-                          ${therapist.price}/hr
+                          ₹{therapist.price}/hr
                         </div>
                       </div>
                     </div>

@@ -473,6 +473,7 @@ export default function JournalPage() {
             onClose={() => setIsCreateModalOpen(false)}
             title="Create New Journal Entry"
             description="Express your thoughts and feelings"
+            size="journal"
           >
             <form onSubmit={handleCreateEntry} className="space-y-6">
               <div>
@@ -518,7 +519,7 @@ export default function JournalPage() {
                   value={newEntry.content}
                   onChange={(e) => setNewEntry({ ...newEntry, content: e.target.value })}
                   placeholder="Write your thoughts here..."
-                  rows={6}
+                  rows={10}
                   required
                 />
               </div>
@@ -621,6 +622,7 @@ export default function JournalPage() {
             onClose={() => setIsViewModalOpen(false)}
             title={selectedEntry?.title || ''}
             description={`Created on ${selectedEntry ? formatDate(selectedEntry.createdAt) : ''}`}
+            size="journal"
           >
             {selectedEntry && (
               <div className="space-y-4">

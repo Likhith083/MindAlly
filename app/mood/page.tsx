@@ -28,13 +28,15 @@ const MOOD_OPTIONS = [
 ];
 
 const ACTIVITIES = [
-  'Exercise', 'Work', 'Socializing', 'Reading', 'Cooking', 'Music',
-  'Nature', 'Gaming', 'Art', 'Sleep', 'Meditation', 'Family'
+  'Yoga', 'Work', 'Family Time', 'Reading', 'Cooking', 'Music',
+  'Nature Walk', 'Gaming', 'Art', 'Sleep', 'Meditation', 'Chai Time',
+  'Prayer', 'Festival Prep', 'Gardening', 'Dancing'
 ];
 
 const TAGS = [
   'Anxious', 'Stressed', 'Excited', 'Grateful', 'Lonely', 'Confident',
-  'Overwhelmed', 'Peaceful', 'Frustrated', 'Hopeful', 'Tired', 'Energetic'
+  'Overwhelmed', 'Peaceful', 'Frustrated', 'Hopeful', 'Tired', 'Energetic',
+  'Family Pressure', 'Work Stress', 'Festival Joy', 'Monsoon Blues'
 ];
 
 export default function MoodPage() {

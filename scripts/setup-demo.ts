@@ -13,12 +13,12 @@ import MeditationSession from '../lib/models/MeditationSession';
 
 // Demo data
 const DEMO_USER = {
-  name: 'Demo User',
-  email: 'demo@mind.app',
+  name: 'Priya Sharma',
+  email: 'demo@mindapp.in',
   password: 'demo123',
   preferences: {
     theme: 'system' as const,
-    language: 'en',
+    language: 'hi',
     notifications: {
       email: true,
       push: true,
@@ -34,95 +34,145 @@ const DEMO_USER = {
       dataSharing: false,
       crisisLogging: true,
     },
+    ai: {
+      provider: 'openai',
+      conversationMemory: true,
+    },
   },
 };
 
 const DEMO_MOOD_ENTRIES = [
   {
     mood: 4,
-    notes: 'Feeling great today! Had a productive morning and feeling optimistic about the week ahead.',
-    tags: ['productive', 'optimistic', 'energetic'],
-    activities: ['work', 'exercise', 'social'],
+    notes: 'आज बहुत अच्छा महसूस हो रहा है! सुबह की सैर के बाद बहुत तरोताजा लग रहा है।',
+    tags: ['productive', 'optimistic', 'energetic', 'morning-walk'],
+    activities: ['exercise', 'family-time', 'meditation'],
   },
   {
     mood: 3,
-    notes: 'A bit stressed about the upcoming presentation, but overall okay.',
-    tags: ['stressed', 'work', 'nervous'],
-    activities: ['work', 'preparation'],
+    notes: 'Office में presentation के बारे में थोड़ा tension है, लेकिन overall ठीक हूं।',
+    tags: ['stressed', 'work', 'nervous', 'presentation'],
+    activities: ['work', 'preparation', 'coffee'],
   },
   {
     mood: 5,
-    notes: 'Amazing day! Spent time with friends and felt really connected.',
-    tags: ['happy', 'social', 'connected'],
-    activities: ['social', 'friends', 'fun'],
+    notes: 'Amazing day! दोस्तों के साथ गप्पे मारी और बहुत खुशी हुई।',
+    tags: ['happy', 'social', 'connected', 'friends'],
+    activities: ['social', 'friends', 'fun', 'chai'],
   },
   {
     mood: 2,
-    notes: 'Feeling a bit down today. Maybe need some self-care time.',
-    tags: ['sad', 'tired', 'self-care'],
-    activities: ['rest', 'reflection'],
+    notes: 'आज थोड़ा down feel हो रहा है। शायद कुछ me-time चाहिए।',
+    tags: ['sad', 'tired', 'self-care', 'me-time'],
+    activities: ['rest', 'reflection', 'music'],
   },
   {
     mood: 4,
-    notes: 'Good day overall. Completed some tasks and feeling accomplished.',
-    tags: ['accomplished', 'productive', 'satisfied'],
-    activities: ['work', 'achievement'],
+    notes: 'Good day overall. घर के काम पूरे किए और satisfied feel हो रहा है।',
+    tags: ['accomplished', 'productive', 'satisfied', 'home'],
+    activities: ['work', 'achievement', 'family'],
+  },
+  {
+    mood: 3,
+    notes: 'Monsoon season में health issues हो रहे हैं, but managing well।',
+    tags: ['health', 'seasonal', 'managing'],
+    activities: ['rest', 'medication', 'care'],
+  },
+  {
+    mood: 4,
+    notes: 'Festival season की तैयारी में busy हूं, excited भी हूं!',
+    tags: ['festival', 'excited', 'preparation', 'family'],
+    activities: ['shopping', 'family', 'celebration'],
   },
 ];
 
 const DEMO_JOURNAL_ENTRIES = [
   {
-    title: 'Reflecting on Growth',
-    content: 'Today I realized how much I\'ve grown over the past few months. I used to get overwhelmed by small challenges, but now I approach them with more confidence. It\'s not always easy, but I\'m learning to trust my ability to handle whatever comes my way. I\'m grateful for the support system I have and the tools I\'ve learned to manage my mental health.',
+    title: 'Personal Growth Journey',
+    content: 'आज मुझे एहसास हुआ कि पिछले कुछ महीनों में मैंने कितना सीखा है। पहले छोटी-छोटी बातों से मैं परेशान हो जाती थी, लेकिन अब मैं उन्हें confidence के साथ handle करती हूं। यह हमेशा आसान नहीं होता, लेकिन मैं सीख रही हूं कि अपनी ability पर trust कैसे करना है। मैं अपने support system के लिए grateful हूं।',
     mood: 4,
-    tags: ['growth', 'gratitude', 'reflection'],
+    tags: ['growth', 'gratitude', 'reflection', 'confidence'],
     isPrivate: false,
   },
   {
-    title: 'Work Stress and Coping',
-    content: 'The presentation tomorrow is making me anxious, but I\'m trying to use the breathing techniques I learned. I prepared well, and I know I can do this. Sometimes I forget that feeling nervous is normal and doesn\'t mean I\'m not capable. I\'ll take it one step at a time.',
+    title: 'Work-Life Balance',
+    content: 'Office में presentation का tension है, लेकिन मैं meditation techniques use कर रही हूं। मैंने अच्छी तैयारी की है और मुझे पता है कि मैं यह कर सकती हूं। Sometimes मैं भूल जाती हूं कि nervous feel करना normal है। Family support भी मिल रहा है।',
     mood: 3,
-    tags: ['work', 'anxiety', 'coping'],
+    tags: ['work', 'anxiety', 'coping', 'family-support'],
     isPrivate: true,
   },
   {
-    title: 'Grateful Moments',
-    content: 'Had coffee with Sarah today and it reminded me how important human connection is. We talked about our struggles and supported each other. It\'s easy to feel isolated sometimes, but moments like these remind me that I\'m not alone. I want to make more time for these meaningful connections.',
+    title: 'Festival Preparations',
+    content: 'दिवाली की तैयारी में busy हूं और यह मुझे बहुत खुशी दे रहा है। Family के साथ time spend करना और traditions follow करना मुझे grounded feel कराता है। Mom के साथ मिठाई बनाना और decorations करना बहुत peaceful है।',
     mood: 5,
-    tags: ['gratitude', 'connection', 'friendship'],
+    tags: ['festival', 'family', 'traditions', 'joy'],
     isPrivate: false,
+  },
+  {
+    title: 'Monsoon Blues',
+    content: 'बारिश के मौसम में sometimes mood down हो जाता है। Health issues भी हो रहे हैं। लेकिन मैं positive रहने की कोशिश कर रही हूं। Hot chai और good music के साथ time pass कर रही हूं।',
+    mood: 2,
+    tags: ['seasonal', 'health', 'self-care', 'weather'],
+    isPrivate: true,
+  },
+  {
+    title: 'Career Decisions',
+    content: 'Career में कुछ important decisions लेने हैं। Family की expectations और अपनी interests के बीच balance बनाना challenging है। Mom-Dad का support मिल रहा है, लेकिन final decision मुझे ही लेना है।',
+    mood: 3,
+    tags: ['career', 'decisions', 'family', 'pressure'],
+    isPrivate: true,
   },
 ];
 
 const DEMO_GOALS = [
   {
-    title: 'Daily Meditation Practice',
-    description: 'Meditate for at least 10 minutes every day to improve mindfulness and reduce stress.',
+    title: 'Daily Yoga & Meditation',
+    description: 'Practice yoga and meditation for at least 15 minutes every morning to start the day with positive energy.',
     category: 'health' as const,
     type: 'habit' as const,
     priority: 'high' as const,
     dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
-    progress: 65,
+    progress: 70,
     status: 'in-progress' as const,
   },
   {
-    title: 'Improve Sleep Quality',
-    description: 'Get 7-8 hours of quality sleep each night by maintaining a consistent bedtime routine.',
+    title: 'Better Sleep Schedule',
+    description: 'Maintain consistent sleep schedule (10 PM - 6 AM) to improve overall health and energy levels.',
     category: 'health' as const,
     type: 'habit' as const,
     priority: 'high' as const,
     dueDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000), // 21 days from now
+    progress: 50,
+    status: 'in-progress' as const,
+  },
+  {
+    title: 'Morning Walk Routine',
+    description: 'Go for a 30-minute morning walk in the park to stay active and connect with nature.',
+    category: 'health' as const,
+    type: 'habit' as const,
+    priority: 'medium' as const,
+    dueDate: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000), // 45 days from now
     progress: 40,
     status: 'in-progress' as const,
   },
   {
-    title: 'Exercise 3 Times a Week',
-    description: 'Maintain physical health by exercising at least 3 times per week.',
-    category: 'health' as const,
-    type: 'habit' as const,
+    title: 'Learn Traditional Cooking',
+    description: 'Learn to cook 5 traditional Indian dishes to connect with culture and improve nutrition.',
+    category: 'personal' as const,
+    type: 'skill' as const,
     priority: 'medium' as const,
     dueDate: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000), // 60 days from now
-    progress: 25,
+    progress: 20,
+    status: 'in-progress' as const,
+  },
+  {
+    title: 'Family Time Goals',
+    description: 'Spend quality time with family members at least 3 times per week.',
+    category: 'relationships' as const,
+    type: 'habit' as const,
+    priority: 'high' as const,
+    dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
+    progress: 60,
     status: 'in-progress' as const,
   },
 ];
@@ -130,17 +180,27 @@ const DEMO_GOALS = [
 const DEMO_MEDITATION_SESSIONS = [
   {
     type: 'breathing' as const,
-    duration: 10,
-    completed: true,
-  },
-  {
-    type: 'body-scan' as const,
     duration: 15,
     completed: true,
   },
   {
-    type: 'concentration' as const,
+    type: 'body-scan' as const,
     duration: 20,
+    completed: true,
+  },
+  {
+    type: 'concentration' as const,
+    duration: 25,
+    completed: true,
+  },
+  {
+    type: 'yoga' as const,
+    duration: 30,
+    completed: true,
+  },
+  {
+    type: 'breathing' as const,
+    duration: 10,
     completed: true,
   },
 ];
@@ -185,7 +245,7 @@ async function setupDemo() {
     }
 
     console.log('Demo account setup complete!');
-    console.log('Email: demo@mind.app');
+    console.log('Email: demo@mindapp.in');
     console.log('Password: demo123');
     
   } catch (error) {

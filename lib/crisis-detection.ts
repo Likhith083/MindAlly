@@ -1,7 +1,5 @@
 import { CrisisResponse } from '@/types';
 
-export type { CrisisResponse };
-
 // Crisis keywords and patterns for different languages
 const CRISIS_PATTERNS = {
   en: {
@@ -80,25 +78,71 @@ const CRISIS_PATTERNS = {
 const HELPLINES = {
   IN: [
     {
-      name: 'AASRA',
+      name: 'AASRA (24/7 Crisis Helpline)',
       number: '91-22-27546669',
       text: '91-22-27546667',
       website: 'https://www.aasra.info/',
+      languages: ['English', 'Hindi', 'Marathi'],
+      description: 'Mumbai-based suicide prevention helpline'
     },
     {
       name: 'Vandrevala Foundation',
       number: '1860 266 2345',
       text: '9999 666 555',
       website: 'https://www.vandrevalafoundation.com/',
+      languages: ['English', 'Hindi', 'Gujarati'],
+      description: 'Mental health support and counseling'
     },
     {
-      name: 'Snehi',
+      name: 'Snehi (Delhi)',
       number: '91-9582208181',
+      languages: ['English', 'Hindi'],
+      description: 'Delhi-based mental health support'
     },
     {
       name: 'iCall (TISS)',
       number: '+91 9152987821',
+      website: 'https://icallhelpline.org/',
+      languages: ['English', 'Hindi', 'Marathi', 'Gujarati'],
+      description: 'Tata Institute of Social Sciences helpline'
     },
+    {
+      name: 'KIRAN Mental Health Helpline',
+      number: '1800-599-0019',
+      languages: ['English', 'Hindi', 'Regional Languages'],
+      description: 'Government of India 24/7 helpline'
+    },
+    {
+      name: 'Sneha (Chennai)',
+      number: '044-24640050',
+      website: 'https://www.snehaindia.org/',
+      languages: ['English', 'Tamil', 'Telugu'],
+      description: 'Chennai-based suicide prevention'
+    },
+    {
+      name: 'Roshni (Hyderabad)',
+      number: '040-66202000',
+      languages: ['English', 'Telugu', 'Hindi'],
+      description: 'Hyderabad mental health support'
+    },
+    {
+      name: 'Lifeline Foundation (Kolkata)',
+      number: '033-24637401',
+      languages: ['English', 'Bengali', 'Hindi'],
+      description: 'Kolkata-based crisis intervention'
+    },
+    {
+      name: 'Pratheeksha (Kochi)',
+      number: '0484-2540530',
+      languages: ['English', 'Malayalam', 'Hindi'],
+      description: 'Kerala mental health support'
+    },
+    {
+      name: 'Emergency Services',
+      number: '112',
+      languages: ['All Languages'],
+      description: 'National emergency number'
+    }
   ],
   US: [
     {

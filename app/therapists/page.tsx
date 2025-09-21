@@ -79,23 +79,52 @@ const specializations = [
   'Anxiety Disorders',
   'Depression',
   'Trauma & PTSD',
+  'Cultural Therapy',
   'Relationship Issues',
+  'Couples Therapy',
+  'Family Therapy',
+  'Inter-generational Conflicts',
+  'Women\'s Issues',
+  'Domestic Violence',
   'Addiction',
+  'Substance Abuse',
   'Eating Disorders',
+  'Body Image',
+  'Body Dysmorphia',
+  'Self-Esteem',
+  'Child & Adolescent',
+  'Academic Pressure',
+  'ADHD',
+  'Autism Spectrum',
+  'Elderly Care',
+  'Dementia',
+  'Loneliness',
+  'Age-related Depression',
+  'Career Counseling',
+  'Life Transitions',
+  'Work Stress',
+  'Mid-life Crisis',
+  'LGBTQ+ Issues',
+  'Gender Identity',
+  'Coming Out',
+  'Family Acceptance',
+  'Sports Psychology',
+  'Performance Anxiety',
+  'Injury Recovery',
+  'Mental Training',
+  'Prenatal Depression',
+  'Postpartum Depression',
+  'Pregnancy Anxiety',
+  'Parenting Stress',
+  'Mindfulness',
+  'Meditation',
+  'Stress Reduction',
+  'Spiritual Counseling',
   'Bipolar Disorder',
   'OCD',
   'Grief & Loss',
-  'Stress Management',
   'Anger Management',
-  'Sleep Disorders',
-  'ADHD',
-  'Autism Spectrum',
-  'LGBTQ+ Issues',
-  'Family Therapy',
-  'Couples Therapy',
-  'Child & Adolescent',
-  'Elderly Care',
-  'Career Counseling'
+  'Sleep Disorders'
 ];
 
 export default function TherapistsPage() {
@@ -106,7 +135,7 @@ export default function TherapistsPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSpecialization, setSelectedSpecialization] = useState('');
-  const [priceRange, setPriceRange] = useState([0, 200]);
+  const [priceRange, setPriceRange] = useState([0, 3000]);
   const [availability, setAvailability] = useState('all');
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isTherapistModalOpen, setIsTherapistModalOpen] = useState(false);
@@ -137,108 +166,255 @@ export default function TherapistsPage() {
       const mockTherapists: Therapist[] = [
         {
           id: '1',
-          name: 'Dr. Sarah Johnson',
-          title: 'Licensed Clinical Psychologist',
-          specializations: ['Anxiety Disorders', 'Depression', 'Trauma & PTSD'],
+          name: 'Dr. Priya Sharma',
+          title: 'Clinical Psychologist',
+          specializations: ['Anxiety Disorders', 'Depression', 'Trauma & PTSD', 'Cultural Therapy'],
           experience: 12,
           rating: 4.9,
           reviewCount: 156,
-          price: 150,
-          languages: ['English', 'Spanish'],
+          price: 2500,
+          languages: ['English', 'Hindi', 'Punjabi'],
           availability: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          bio: 'Dr. Johnson specializes in treating anxiety and depression using evidence-based approaches including CBT and EMDR.',
-          education: ['PhD in Clinical Psychology, Stanford University', 'MA in Counseling Psychology, UC Berkeley'],
-          certifications: ['Licensed Clinical Psychologist (LCP)', 'EMDR Certified', 'CBT Certified'],
-          avatar: '/avatars/sarah.jpg',
+          bio: 'Dr. Sharma specializes in treating anxiety and depression using evidence-based approaches including CBT and mindfulness techniques. She has extensive experience working with Indian families and cultural issues, helping clients navigate the unique challenges of modern Indian life.',
+          education: ['PhD in Clinical Psychology, Delhi University', 'MA in Psychology, JNU', 'Post-Doc in Cultural Psychology, Harvard'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'CBT Certified', 'Mindfulness-Based Therapy', 'Cultural Competency Specialist'],
+          avatar: '/avatars/priya.jpg',
           verified: true,
           nextAvailable: new Date('2024-01-20'),
-          location: 'San Francisco, CA',
+          location: 'Delhi, India',
           remote: true,
           inPerson: true
         },
         {
           id: '2',
-          name: 'Michael Chen',
-          title: 'Licensed Marriage and Family Therapist',
-          specializations: ['Relationship Issues', 'Couples Therapy', 'Family Therapy'],
+          name: 'Dr. Rajesh Kumar',
+          title: 'Marriage and Family Therapist',
+          specializations: ['Relationship Issues', 'Couples Therapy', 'Family Therapy', 'Inter-generational Conflicts'],
           experience: 8,
           rating: 4.8,
           reviewCount: 98,
-          price: 120,
-          languages: ['English', 'Mandarin'],
+          price: 2000,
+          languages: ['English', 'Hindi', 'Tamil', 'Telugu'],
           availability: ['Monday', 'Wednesday', 'Friday', 'Saturday'],
-          bio: 'Michael helps couples and families build stronger relationships through communication and understanding.',
-          education: ['MA in Marriage and Family Therapy, UCLA', 'BA in Psychology, UC Irvine'],
-          certifications: ['Licensed Marriage and Family Therapist (LMFT)', 'Gottman Method Level 2'],
-          avatar: '/avatars/michael.jpg',
+          bio: 'Dr. Kumar helps couples and families build stronger relationships through communication and understanding. He specializes in addressing cultural and generational conflicts in Indian families, including arranged marriage dynamics and joint family issues.',
+          education: ['MA in Clinical Psychology, TISS Mumbai', 'BA in Psychology, Madras University', 'Certificate in Family Systems Therapy'],
+          certifications: ['RCI Licensed Marriage and Family Therapist', 'Gottman Method Level 2', 'Family Systems Specialist'],
+          avatar: '/avatars/rajesh.jpg',
           verified: true,
           nextAvailable: new Date('2024-01-18'),
-          location: 'Los Angeles, CA',
+          location: 'Mumbai, India',
           remote: true,
           inPerson: false
         },
         {
           id: '3',
-          name: 'Dr. Emily Rodriguez',
-          title: 'Licensed Clinical Social Worker',
-          specializations: ['Trauma & PTSD', 'Grief & Loss', 'LGBTQ+ Issues'],
+          name: 'Dr. Anjali Mehta',
+          title: 'Clinical Social Worker',
+          specializations: ['Trauma & PTSD', 'Grief & Loss', 'Women\'s Issues', 'Domestic Violence'],
           experience: 15,
           rating: 4.9,
           reviewCount: 203,
-          price: 140,
-          languages: ['English', 'Spanish', 'Portuguese'],
+          price: 2200,
+          languages: ['English', 'Hindi', 'Gujarati', 'Marathi'],
           availability: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          bio: 'Dr. Rodriguez has extensive experience working with trauma survivors and marginalized communities.',
-          education: ['PhD in Social Work, Columbia University', 'MSW, University of Texas'],
-          certifications: ['Licensed Clinical Social Worker (LCSW)', 'Trauma-Informed Care Certified'],
-          avatar: '/avatars/emily.jpg',
+          bio: 'Dr. Mehta has extensive experience working with trauma survivors and women facing domestic violence. She provides culturally sensitive therapy for Indian women, addressing issues like dowry harassment, workplace discrimination, and family pressure.',
+          education: ['PhD in Social Work, TISS Mumbai', 'MSW, Delhi University', 'Certificate in Trauma-Informed Care'],
+          certifications: ['RCI Licensed Clinical Social Worker', 'Trauma-Informed Care Certified', 'Women\'s Mental Health Specialist'],
+          avatar: '/avatars/anjali.jpg',
           verified: true,
           nextAvailable: new Date('2024-01-22'),
-          location: 'New York, NY',
+          location: 'Bangalore, India',
           remote: true,
           inPerson: true
         },
         {
           id: '4',
-          name: 'Dr. James Wilson',
-          title: 'Licensed Professional Counselor',
-          specializations: ['Addiction', 'Depression', 'Anger Management'],
+          name: 'Dr. Vikram Singh',
+          title: 'Addiction Counselor',
+          specializations: ['Addiction', 'Depression', 'Anger Management', 'Substance Abuse'],
           experience: 10,
           rating: 4.7,
           reviewCount: 87,
-          price: 110,
-          languages: ['English'],
+          price: 1800,
+          languages: ['English', 'Hindi', 'Punjabi'],
           availability: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
-          bio: 'Dr. Wilson specializes in addiction recovery and helping individuals manage depression and anger.',
-          education: ['PhD in Counseling Psychology, University of Michigan', 'MA in Clinical Psychology, Wayne State'],
-          certifications: ['Licensed Professional Counselor (LPC)', 'Addiction Counselor Certified'],
-          avatar: '/avatars/james.jpg',
+          bio: 'Dr. Singh specializes in addiction recovery and helping individuals manage depression and anger. He works with both traditional and modern therapeutic approaches, including yoga and meditation for recovery.',
+          education: ['PhD in Counseling Psychology, Punjab University', 'MA in Clinical Psychology, Chandigarh', 'Certificate in Addiction Counseling'],
+          certifications: ['RCI Licensed Professional Counselor', 'Addiction Counselor Certified', 'Anger Management Specialist'],
+          avatar: '/avatars/vikram.jpg',
           verified: true,
           nextAvailable: new Date('2024-01-19'),
-          location: 'Chicago, IL',
+          location: 'Chandigarh, India',
           remote: true,
           inPerson: true
         },
         {
           id: '5',
-          name: 'Lisa Thompson',
-          title: 'Licensed Mental Health Counselor',
-          specializations: ['Eating Disorders', 'Body Image', 'Self-Esteem'],
+          name: 'Dr. Sushma Reddy',
+          title: 'Mental Health Counselor',
+          specializations: ['Eating Disorders', 'Body Image', 'Self-Esteem', 'Body Dysmorphia'],
           experience: 6,
           rating: 4.8,
           reviewCount: 64,
-          price: 100,
-          languages: ['English', 'French'],
+          price: 1600,
+          languages: ['English', 'Hindi', 'Telugu', 'Tamil'],
           availability: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
-          bio: 'Lisa helps individuals develop healthy relationships with food and their bodies.',
-          education: ['MA in Mental Health Counseling, Boston University', 'BA in Psychology, Harvard'],
-          certifications: ['Licensed Mental Health Counselor (LMHC)', 'Eating Disorder Specialist'],
-          avatar: '/avatars/lisa.jpg',
+          bio: 'Dr. Reddy helps individuals develop healthy relationships with food and their bodies. She specializes in addressing body image issues in Indian cultural context, including fair skin obsession and weight stigma.',
+          education: ['MA in Mental Health Counseling, Osmania University', 'BA in Psychology, Hyderabad University', 'Certificate in Eating Disorder Treatment'],
+          certifications: ['RCI Licensed Mental Health Counselor', 'Eating Disorder Specialist', 'Body Image Therapy Certified'],
+          avatar: '/avatars/sushma.jpg',
           verified: true,
           nextAvailable: new Date('2024-01-21'),
-          location: 'Boston, MA',
+          location: 'Hyderabad, India',
           remote: true,
           inPerson: false
+        },
+        {
+          id: '6',
+          name: 'Dr. Arjun Patel',
+          title: 'Child & Adolescent Psychologist',
+          specializations: ['Child & Adolescent', 'ADHD', 'Autism Spectrum', 'Academic Pressure'],
+          experience: 9,
+          rating: 4.6,
+          reviewCount: 72,
+          price: 1900,
+          languages: ['English', 'Hindi', 'Gujarati'],
+          availability: ['Monday', 'Tuesday', 'Wednesday', 'Saturday'],
+          bio: 'Dr. Patel specializes in working with children and adolescents, helping them navigate academic pressure and family expectations common in Indian society, including competitive exam stress and career guidance.',
+          education: ['PhD in Child Psychology, Gujarat University', 'MA in Psychology, Ahmedabad University', 'Certificate in ADHD Assessment'],
+          certifications: ['RCI Licensed Child Psychologist', 'ADHD Specialist', 'Autism Assessment Certified', 'Academic Counseling'],
+          avatar: '/avatars/arjun.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-23'),
+          location: 'Ahmedabad, India',
+          remote: true,
+          inPerson: true
+        },
+        {
+          id: '7',
+          name: 'Dr. Meera Iyer',
+          title: 'Geriatric Psychologist',
+          specializations: ['Elderly Care', 'Dementia', 'Loneliness', 'Age-related Depression'],
+          experience: 11,
+          rating: 4.7,
+          reviewCount: 89,
+          price: 1700,
+          languages: ['English', 'Hindi', 'Tamil', 'Malayalam'],
+          availability: ['Tuesday', 'Thursday', 'Friday', 'Saturday'],
+          bio: 'Dr. Iyer specializes in mental health care for elderly individuals, addressing issues like loneliness, dementia, and the challenges of aging in Indian families. She helps families understand and support their aging parents.',
+          education: ['PhD in Geriatric Psychology, Chennai University', 'MA in Clinical Psychology, Anna University', 'Certificate in Dementia Care'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'Geriatric Mental Health Specialist', 'Dementia Care Certified'],
+          avatar: '/avatars/meera.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-24'),
+          location: 'Chennai, India',
+          remote: true,
+          inPerson: true
+        },
+        {
+          id: '8',
+          name: 'Dr. Rahul Verma',
+          title: 'Career & Life Coach',
+          specializations: ['Career Counseling', 'Life Transitions', 'Work Stress', 'Mid-life Crisis'],
+          experience: 7,
+          rating: 4.5,
+          reviewCount: 56,
+          price: 1500,
+          languages: ['English', 'Hindi', 'Bengali'],
+          availability: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
+          bio: 'Dr. Verma helps professionals navigate career transitions, work stress, and life changes. He specializes in addressing the unique challenges faced by Indian professionals, including job market anxiety and work-life balance.',
+          education: ['MA in Counseling Psychology, Calcutta University', 'MBA in Human Resources, IIM Calcutta', 'Certificate in Career Counseling'],
+          certifications: ['RCI Licensed Professional Counselor', 'Career Development Specialist', 'Life Coaching Certified'],
+          avatar: '/avatars/rahul.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-25'),
+          location: 'Kolkata, India',
+          remote: true,
+          inPerson: false
+        },
+        {
+          id: '9',
+          name: 'Dr. Kavita Joshi',
+          title: 'LGBTQ+ Affirmative Therapist',
+          specializations: ['LGBTQ+ Issues', 'Gender Identity', 'Coming Out', 'Family Acceptance'],
+          experience: 5,
+          rating: 4.8,
+          reviewCount: 43,
+          price: 1800,
+          languages: ['English', 'Hindi', 'Marathi'],
+          availability: ['Tuesday', 'Thursday', 'Saturday', 'Sunday'],
+          bio: 'Dr. Joshi provides safe, affirming therapy for LGBTQ+ individuals and their families. She helps clients navigate coming out, family acceptance, and the unique challenges of being LGBTQ+ in Indian society.',
+          education: ['MA in Clinical Psychology, Pune University', 'Certificate in LGBTQ+ Affirmative Therapy', 'Gender Studies Certificate'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'LGBTQ+ Affirmative Therapy Certified', 'Gender Identity Specialist'],
+          avatar: '/avatars/kavita.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-26'),
+          location: 'Pune, India',
+          remote: true,
+          inPerson: true
+        },
+        {
+          id: '10',
+          name: 'Dr. Amit Desai',
+          title: 'Sports Psychologist',
+          specializations: ['Sports Psychology', 'Performance Anxiety', 'Injury Recovery', 'Mental Training'],
+          experience: 8,
+          rating: 4.6,
+          reviewCount: 67,
+          price: 2000,
+          languages: ['English', 'Hindi', 'Gujarati'],
+          availability: ['Monday', 'Wednesday', 'Friday', 'Saturday'],
+          bio: 'Dr. Desai works with athletes and sports professionals to improve mental performance, handle pressure, and recover from injuries. He has experience working with cricket, badminton, and other popular Indian sports.',
+          education: ['PhD in Sports Psychology, Gujarat University', 'MA in Psychology, Ahmedabad University', 'Certificate in Sports Mental Health'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'Sports Psychology Specialist', 'Performance Enhancement Certified'],
+          avatar: '/avatars/amit.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-27'),
+          location: 'Gandhinagar, India',
+          remote: true,
+          inPerson: true
+        },
+        {
+          id: '11',
+          name: 'Dr. Sunita Agarwal',
+          title: 'Prenatal & Postnatal Mental Health Specialist',
+          specializations: ['Prenatal Depression', 'Postpartum Depression', 'Pregnancy Anxiety', 'Parenting Stress'],
+          experience: 9,
+          rating: 4.9,
+          reviewCount: 112,
+          price: 2100,
+          languages: ['English', 'Hindi', 'Rajasthani'],
+          availability: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
+          bio: 'Dr. Agarwal specializes in supporting women through pregnancy and early motherhood. She addresses prenatal anxiety, postpartum depression, and the unique challenges of motherhood in Indian families.',
+          education: ['PhD in Clinical Psychology, Rajasthan University', 'MA in Psychology, Jaipur University', 'Certificate in Perinatal Mental Health'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'Perinatal Mental Health Specialist', 'Postpartum Depression Certified'],
+          avatar: '/avatars/sunita.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-28'),
+          location: 'Jaipur, India',
+          remote: true,
+          inPerson: true
+        },
+        {
+          id: '12',
+          name: 'Dr. Ravi Nair',
+          title: 'Mindfulness & Meditation Therapist',
+          specializations: ['Mindfulness', 'Meditation', 'Stress Reduction', 'Spiritual Counseling'],
+          experience: 13,
+          rating: 4.8,
+          reviewCount: 134,
+          price: 1900,
+          languages: ['English', 'Hindi', 'Malayalam', 'Sanskrit'],
+          availability: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
+          bio: 'Dr. Nair combines traditional Indian meditation practices with modern psychology to help clients find inner peace and balance. He teaches Vipassana, Yoga Nidra, and other ancient techniques adapted for modern life.',
+          education: ['PhD in Psychology, Kerala University', 'MA in Clinical Psychology, Calicut University', 'Vipassana Teacher Certification'],
+          certifications: ['RCI Licensed Clinical Psychologist', 'Mindfulness-Based Therapy Certified', 'Meditation Teacher', 'Spiritual Counseling'],
+          avatar: '/avatars/ravi.jpg',
+          verified: true,
+          nextAvailable: new Date('2024-01-29'),
+          location: 'Kochi, India',
+          remote: true,
+          inPerson: true
         }
       ];
       setTherapists(mockTherapists);
@@ -257,7 +433,7 @@ export default function TherapistsPage() {
         {
           id: '1',
           therapistId: '1',
-          therapistName: 'Dr. Sarah Johnson',
+          therapistName: 'Dr. Priya Sharma',
           date: new Date('2024-01-25'),
           time: '10:00 AM',
           duration: 60,
@@ -268,7 +444,7 @@ export default function TherapistsPage() {
         {
           id: '2',
           therapistId: '2',
-          therapistName: 'Michael Chen',
+          therapistName: 'Dr. Rajesh Kumar',
           date: new Date('2024-01-15'),
           time: '2:00 PM',
           duration: 60,
@@ -321,7 +497,7 @@ export default function TherapistsPage() {
 
   const handleBookSession = (therapist: Therapist) => {
     if (!user) {
-      toast.error('Please sign in to book a session');
+      toast.success('This is a demo! In a real app, you would sign in to book a session with ' + therapist.name);
       return;
     }
     setSelectedTherapist(therapist);
@@ -391,20 +567,20 @@ export default function TherapistsPage() {
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Demo Mode Banner */}
-        <div className="mb-6 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg p-4">
+        <div className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
-                <Stethoscope className="h-4 w-4 text-green-600" />
+              <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                <Stethoscope className="h-4 w-4 text-blue-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-green-900">Browse Therapists</h3>
-                <p className="text-sm text-green-700">View our network of licensed mental health professionals. Sign in to book sessions.</p>
+                <h3 className="font-semibold text-blue-900">Demo Mode - Browse 12+ Indian Therapists</h3>
+                <p className="text-sm text-blue-700">Explore our diverse network of licensed mental health professionals from across India. Specializations include cultural therapy, LGBTQ+ support, sports psychology, and more!</p>
               </div>
             </div>
-            <Button size="sm" className="bg-green-600 hover:bg-green-700">
-              Sign In to Book
-            </Button>
+            <div className="text-sm text-blue-600 font-medium">
+              Demo Account: demo@mindapp.in
+            </div>
           </div>
         </div>
 
@@ -473,9 +649,12 @@ export default function TherapistsPage() {
                           type="number"
                           placeholder="Max"
                           value={priceRange[1]}
-                          onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value) || 200])}
+                          onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value) || 3000])}
                           className="w-20"
                         />
+                      </div>
+                      <div className="text-xs text-gray-500 mt-1">
+                        ₹{priceRange[0]} - ₹{priceRange[1]} per hour
                       </div>
                     </div>
                     <div>
@@ -550,7 +729,7 @@ export default function TherapistsPage() {
                         <div className="flex items-center space-x-4 text-sm text-gray-600">
                           <div className="flex items-center">
                             <DollarSign className="h-4 w-4 mr-1" />
-                            ${therapist.price}/hr
+                            ₹{therapist.price}/hr
                           </div>
                           <div className="flex items-center">
                             <MapPin className="h-4 w-4 mr-1" />
@@ -617,11 +796,13 @@ export default function TherapistsPage() {
             {!user ? (
               <div className="text-center py-12">
                 <Calendar className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Sign in to view your sessions</h3>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Demo Mode - No Sign In Required</h3>
                 <p className="text-gray-500 mb-6">
-                  Please sign in to see your upcoming and past therapy sessions
+                  This is a demo! You can browse therapists without signing in. In a real app, you would sign in to see your therapy sessions.
                 </p>
-                <Button>Sign In</Button>
+                <div className="text-sm text-gray-400">
+                  Demo Account: demo@mindapp.in / demo123
+                </div>
               </div>
             ) : (
               <div className="space-y-6">
@@ -752,10 +933,10 @@ export default function TherapistsPage() {
             <div className="space-y-6">
               <div className="bg-gray-50 p-4 rounded-lg">
                 <h4 className="font-medium text-gray-900 mb-2">Session Details</h4>
-                <div className="flex items-center justify-between text-sm text-gray-600">
-                  <span>Duration: {newBooking.duration} minutes</span>
-                  <span>Price: ${selectedTherapist.price}/hour</span>
-                </div>
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>Duration: {newBooking.duration} minutes</span>
+                      <span>Price: ₹{selectedTherapist.price}/hour</span>
+                    </div>
               </div>
 
               <div>
@@ -860,7 +1041,7 @@ export default function TherapistsPage() {
                     </div>
                     <div className="flex items-center">
                       <DollarSign className="h-4 w-4 mr-1" />
-                      ${selectedTherapist.price}/hour
+                      ₹{selectedTherapist.price}/hour
                     </div>
                   </div>
                 </div>
@@ -948,3 +1129,4 @@ export default function TherapistsPage() {
     </>
   );
 }
+

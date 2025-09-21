@@ -9,7 +9,7 @@ interface ModalProps {
   title?: string;
   description?: string;
   children: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'journal';
   showCloseButton?: boolean;
   className?: string;
 }
@@ -20,6 +20,7 @@ const sizeClasses = {
   lg: 'max-w-2xl',
   xl: 'max-w-4xl',
   full: 'max-w-full mx-4',
+  'journal': 'max-w-4xl max-h-[90vh]',
 };
 
 export function Modal({
@@ -106,7 +107,7 @@ export function Modal({
             )}
           </div>
         )}
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
           {children}
         </div>
       </div>

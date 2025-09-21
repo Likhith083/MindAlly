@@ -23,6 +23,11 @@ export interface IUser extends Document {
       dataSharing: boolean;
       crisisLogging: boolean;
     };
+    ai: {
+      provider: 'openai' | 'google';
+      googleApiKey?: string;
+      conversationMemory: boolean;
+    };
   };
   createdAt: Date;
   updatedAt: Date;
@@ -98,9 +103,34 @@ const UserSchema = new Schema<IUser>({
         default: true,
       },
     },
+    ai: {
+      provider: {
+        type: String,
+        enum: ['openai', 'google'],
+        default: 'openai',
+      },
+      googleApiKey: {
+        type: String,
+        select: false, // Don't include in queries by default for security
+      },
+      conversationMemory: {
+        type: Boolean,
+        default: true,
+      },
+    },
   },
 }, {
   timestamps: true,
+});
+
+// Add virtual id field
+UserSchema.virtual('id').get(function() {
+  return (this as any)._id.toHexString();
+});
+
+// Ensure virtual fields are serialized
+UserSchema.set('toJSON', {
+  virtuals: true
 });
 
 export default mongoose.models.User || mongoose.model<IUser>('User', UserSchema);

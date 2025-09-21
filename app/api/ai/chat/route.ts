@@ -1,140 +1,188 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-const OLLAMA_BASE_URL = 'http://localhost:11434';
-
-interface ChatRequest {
-  message: string;
-  model: string;
-  isCrisis: boolean;
-}
-
-interface OllamaResponse {
-  response: string;
-  done: boolean;
-}
+import { GoogleAIService } from '@/lib/google-ai-service';
+import Conversation from '@/lib/models/Conversation';
+import User from '@/lib/models/User';
+import connectDB from '@/lib/mongodb';
 
 export async function POST(request: NextRequest) {
   try {
-    const { message, model, isCrisis }: ChatRequest = await request.json();
+    await connectDB();
 
-    if (!message || !model) {
+    const { message, sessionId, userId } = await request.json();
+
+    if (!message || !sessionId || !userId) {
       return NextResponse.json(
-        { error: 'Message and model are required' },
+        { error: 'Missing required fields' },
         { status: 400 }
       );
     }
 
-    // Crisis response template
-    if (isCrisis) {
-      const crisisResponse = `I'm deeply concerned about what you've shared. Your safety is the most important thing right now. 
-
-Please reach out for immediate help:
-• National Suicide Prevention Lifeline: 988
-• Crisis Text Line: Text HOME to 741741
-• Emergency Services: 911
-
-You are not alone, and there are people who want to help you through this difficult time. Your life has value, and these feelings can change.
-
-Would you like me to help you find local mental health resources or crisis support services?`;
-
-      return NextResponse.json({ response: crisisResponse });
+    // Get user preferences
+    const user = await User.findById(userId).select('+preferences.ai.googleApiKey');
+    
+    if (!user) {
+      return NextResponse.json(
+        { error: 'User not found' },
+        { status: 404 }
+      );
     }
 
-    // Prepare the prompt for mental health context
-    const systemPrompt = `You are a compassionate AI mental health assistant. Your role is to:
-- Provide supportive, empathetic responses
-- Offer practical coping strategies
-- Encourage professional help when appropriate
-- Maintain a warm, non-judgmental tone
-- Focus on mental wellness and self-care
-- Never provide medical diagnoses or replace professional therapy
+    // Check if user has Google API key configured
+    if (user.preferences.ai.provider !== 'google' || !user.preferences.ai.googleApiKey) {
+      return NextResponse.json(
+        { error: 'Google AI not configured. Please set up your Google API key in settings.' },
+        { status: 400 }
+      );
+    }
 
-Respond to the user's message with care and understanding. Keep responses concise but helpful.`;
+    // Initialize Google AI service
+    const googleAI = new GoogleAIService(user.preferences.ai.googleApiKey);
 
-    const fullPrompt = `${systemPrompt}\n\nUser: ${message}\n\nAssistant:`;
-
-    // Call Ollama API
-    const ollamaResponse = await fetch(`${OLLAMA_BASE_URL}/api/generate`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: model,
-        prompt: fullPrompt,
-        stream: false,
-        options: {
-          temperature: 0.7,
-          top_p: 0.9,
-          max_tokens: 500,
-        },
-      }),
+    // Get conversation history
+    let conversation = await Conversation.findOne({
+      userId,
+      'context.sessionId': sessionId
     });
 
-    if (!ollamaResponse.ok) {
-      throw new Error(`Ollama API error: ${ollamaResponse.status}`);
+    if (!conversation) {
+      // Create new conversation
+      conversation = new Conversation({
+        userId,
+        messages: [],
+        context: {
+          sessionId,
+          lastActivity: new Date(),
+          totalMessages: 0,
+        }
+      });
     }
 
-    const ollamaData = await ollamaResponse.json();
-    
-    // Clean up the response
-    let response = ollamaData.response.trim();
-    
-    // Remove any system prompt remnants
-    response = response.replace(/^Assistant:\s*/i, '');
-    response = response.replace(/^You are a compassionate AI mental health assistant.*?Assistant:\s*/is, '');
-    
-    // Ensure response is appropriate for mental health context
-    if (response.length < 10) {
-      response = "I understand you're going through a difficult time. Could you tell me more about what's on your mind? I'm here to listen and support you.";
-    }
+    // Add user message to conversation
+    conversation.messages.push({
+      role: 'user',
+      content: message,
+      timestamp: new Date(),
+    });
 
-    return NextResponse.json({ 
-      response,
-      model: model,
-      timestamp: new Date().toISOString()
+    // Prepare conversation history for AI
+    const conversationHistory = conversation.messages.slice(-10); // Last 10 messages for context
+    const formattedMessages = GoogleAIService.formatMessages(conversationHistory);
+
+    // Generate AI response
+    const systemPrompt = GoogleAIService.getMentalHealthSystemPrompt();
+    const response = await googleAI.generateResponse(formattedMessages, systemPrompt);
+
+    // Add AI response to conversation
+    conversation.messages.push({
+      role: 'assistant',
+      content: response.content,
+      timestamp: new Date(),
+      metadata: {
+        model: 'gemini-1.5-flash',
+        tokens: response.tokens,
+        latency: response.latency,
+      },
+    });
+
+    // Update conversation context
+    conversation.context.lastActivity = new Date();
+    conversation.context.totalMessages = conversation.messages.length;
+
+    // Save conversation
+    await conversation.save();
+
+    return NextResponse.json({
+      message: response.content,
+      metadata: {
+        model: 'gemini-1.5-flash',
+        tokens: response.tokens,
+        latency: response.latency,
+        sessionId,
+      },
     });
 
   } catch (error) {
-    console.error('AI Chat error:', error);
+    console.error('Google AI Chat Error:', error);
     
-    // Fallback response if Ollama is not available
-    const fallbackResponse = `I apologize, but I'm having trouble connecting to the AI service right now. 
+    if (error instanceof Error) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 500 }
+      );
+    }
 
-In the meantime, here are some helpful resources:
-• Take deep breaths and try grounding techniques
-• Consider reaching out to a trusted friend or family member
-• If you're in crisis, please contact emergency services (911) or a crisis hotline (988)
-
-Please try again in a few moments, or feel free to use the other features of this app like mood tracking or journaling.`;
-
-    return NextResponse.json({ 
-      response: fallbackResponse,
-      error: 'AI service temporarily unavailable'
-    }, { status: 503 });
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
   }
 }
 
-// Health check endpoint
-export async function GET() {
+// Get conversation history
+export async function GET(request: NextRequest) {
   try {
-    const response = await fetch(`${OLLAMA_BASE_URL}/api/tags`);
-    if (response.ok) {
-      const models = await response.json();
-      return NextResponse.json({ 
-        status: 'connected',
-        models: models.models?.map((m: any) => m.name) || []
-      });
-    } else {
-      return NextResponse.json({ 
-        status: 'disconnected',
-        error: 'Ollama not running'
-      }, { status: 503 });
+    await connectDB();
+
+    const { searchParams } = new URL(request.url);
+    const userId = searchParams.get('userId');
+    const sessionId = searchParams.get('sessionId');
+
+    if (!userId || !sessionId) {
+      return NextResponse.json(
+        { error: 'Missing userId or sessionId' },
+        { status: 400 }
+      );
     }
+
+    const conversation = await Conversation.findOne({
+      userId,
+      'context.sessionId': sessionId
+    });
+
+    if (!conversation) {
+      return NextResponse.json({ messages: [] });
+    }
+
+    return NextResponse.json({
+      messages: conversation.messages,
+      context: conversation.context,
+    });
+
   } catch (error) {
-    return NextResponse.json({ 
-      status: 'disconnected',
-      error: 'Cannot connect to Ollama'
-    }, { status: 503 });
+    console.error('Get Conversation Error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
+
+// Clear conversation history
+export async function DELETE(request: NextRequest) {
+  try {
+    await connectDB();
+
+    const { userId, sessionId } = await request.json();
+
+    if (!userId || !sessionId) {
+      return NextResponse.json(
+        { error: 'Missing userId or sessionId' },
+        { status: 400 }
+      );
+    }
+
+    await Conversation.deleteOne({
+      userId,
+      'context.sessionId': sessionId
+    });
+
+    return NextResponse.json({ success: true });
+
+  } catch (error) {
+    console.error('Clear Conversation Error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
   }
 }

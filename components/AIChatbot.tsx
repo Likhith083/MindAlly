@@ -20,7 +20,8 @@ import {
   VolumeX,
   Settings,
   AlertTriangle,
-  Heart
+  Heart,
+  MessageSquare
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthProvider';
 import { toast } from 'react-hot-toast';
@@ -33,6 +34,11 @@ interface Message {
   content: string;
   timestamp: Date;
   isTyping?: boolean;
+  metadata?: {
+    model?: string;
+    tokens?: number;
+    latency?: number;
+  };
 }
 
 interface OllamaModel {
@@ -65,6 +71,9 @@ export function AIChatbot() {
   const [showVoiceSettings, setShowVoiceSettings] = useState(false);
   const [crisisDetected, setCrisisDetected] = useState(false);
   const [voiceSettings, setVoiceSettings] = useState<VoiceSettings>(audioService.getDefaultSettings());
+  const [aiProvider, setAiProvider] = useState<'openai' | 'google'>('openai');
+  const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  const [conversationMemory, setConversationMemory] = useState(true);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
@@ -93,10 +102,76 @@ export function AIChatbot() {
     }
   }, []);
 
+  // Load user AI settings and conversation history
+  useEffect(() => {
+    if (user) {
+      loadAISettings();
+      loadConversationHistory();
+    }
+  }, [user]);
+
   // Auto-scroll to bottom
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  const loadAISettings = async () => {
+    try {
+      const response = await fetch(`/api/user/ai-settings?userId=${user?.id}`);
+      if (response.ok) {
+        const data = await response.json();
+        setAiProvider(data.aiSettings.provider);
+        setConversationMemory(data.aiSettings.conversationMemory);
+      }
+    } catch (error) {
+      console.error('Failed to load AI settings:', error);
+    }
+  };
+
+  const loadConversationHistory = async () => {
+    if (!conversationMemory || aiProvider !== 'google') return;
+    
+    try {
+      const response = await fetch(`/api/ai/chat?userId=${user?.id}&sessionId=${sessionId}`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data.messages && data.messages.length > 0) {
+          const formattedMessages = data.messages.map((msg: any) => ({
+            id: `${msg.timestamp}_${Math.random()}`,
+            role: msg.role,
+            content: msg.content,
+            timestamp: new Date(msg.timestamp),
+            metadata: msg.metadata,
+          }));
+          setMessages(formattedMessages);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to load conversation history:', error);
+    }
+  };
+
+  const clearConversation = async () => {
+    if (aiProvider === 'google' && user) {
+      try {
+        await fetch('/api/ai/chat', {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userId: user.id,
+            sessionId,
+          }),
+        });
+      } catch (error) {
+        console.error('Failed to clear conversation:', error);
+      }
+    }
+    setMessages([]);
+    setCrisisDetected(false);
+    toast.success('Conversation cleared');
+  };
 
   // Crisis detection keywords
   const crisisKeywords = [
@@ -132,20 +207,39 @@ export function AIChatbot() {
     }
 
     try {
-      const response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: userMessage.content,
-          model: selectedModel,
-          isCrisis,
-        }),
-      });
+      let response;
+      
+      if (aiProvider === 'google') {
+        // Use Google AI with conversation memory
+        response = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: userMessage.content,
+            sessionId,
+            userId: user?.id,
+          }),
+        });
+      } else {
+        // Use OpenAI (existing implementation)
+        response = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: userMessage.content,
+            model: selectedModel,
+            isCrisis,
+          }),
+        });
+      }
 
       if (!response.ok) {
-        throw new Error('Failed to get AI response');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to get AI response');
       }
 
       const data = await response.json();
@@ -153,8 +247,9 @@ export function AIChatbot() {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: data.response,
+        content: aiProvider === 'google' ? data.message : data.response,
         timestamp: new Date(),
+        metadata: aiProvider === 'google' ? data.metadata : undefined,
       };
 
       setMessages(prev => [...prev, assistantMessage]);
@@ -241,6 +336,15 @@ export function AIChatbot() {
               <div className="flex items-center space-x-2">
                 <Bot className="h-5 w-5" />
                 <CardTitle className="text-lg">AI Assistant</CardTitle>
+                <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                  {aiProvider === 'google' ? 'Google AI' : 'OpenAI'}
+                </Badge>
+                {conversationMemory && (
+                  <Badge variant="secondary" className="bg-green-500/80 text-white border-green-400">
+                    <MessageSquare className="h-3 w-3 mr-1" />
+                    Memory
+                  </Badge>
+                )}
                 {crisisDetected && (
                   <Badge variant="destructive" className="bg-red-500">
                     <AlertTriangle className="h-3 w-3 mr-1" />
@@ -417,6 +521,18 @@ export function AIChatbot() {
                       >
                         <Send className="h-4 w-4" />
                       </Button>
+                      {messages.length > 0 && (
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={clearConversation}
+                          disabled={isLoading}
+                          className="h-8 w-10 text-xs"
+                          title="Clear conversation"
+                        >
+                          Clear
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </div>

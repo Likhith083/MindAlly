@@ -30,7 +30,7 @@ interface Goal {
   id: string;
   title: string;
   description: string;
-  category: 'mental-health' | 'wellness' | 'productivity' | 'personal' | 'fitness' | 'learning';
+  category: 'mental-health' | 'wellness' | 'productivity' | 'personal' | 'fitness' | 'learning' | 'spiritual' | 'family';
   priority: 'low' | 'medium' | 'high';
   status: 'not-started' | 'in-progress' | 'completed' | 'paused';
   targetDate: string;
@@ -54,6 +54,8 @@ const CATEGORY_COLORS = {
   'personal': 'bg-purple-100 text-purple-800',
   'fitness': 'bg-orange-100 text-orange-800',
   'learning': 'bg-indigo-100 text-indigo-800',
+  'spiritual': 'bg-yellow-100 text-yellow-800',
+  'family': 'bg-red-100 text-red-800',
 };
 
 const PRIORITY_COLORS = {
@@ -83,7 +85,7 @@ export default function GoalsPage() {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    category: 'mental-health' as Goal['category'],
+    category: 'wellness' as Goal['category'],
     priority: 'medium' as Goal['priority'],
     targetDate: '',
   });
@@ -129,7 +131,7 @@ export default function GoalsPage() {
     setFormData({
       title: '',
       description: '',
-      category: 'mental-health',
+      category: 'wellness',
       priority: 'medium',
       targetDate: '',
     });
@@ -510,6 +512,8 @@ export default function GoalsPage() {
                       <option value="personal">Personal</option>
                       <option value="fitness">Fitness</option>
                       <option value="learning">Learning</option>
+                      <option value="spiritual">Spiritual</option>
+                      <option value="family">Family</option>
                     </select>
                   </div>
                   <div>
@@ -588,6 +592,8 @@ export default function GoalsPage() {
                       <option value="personal">Personal</option>
                       <option value="fitness">Fitness</option>
                       <option value="learning">Learning</option>
+                      <option value="spiritual">Spiritual</option>
+                      <option value="family">Family</option>
                     </select>
                   </div>
                   <div>

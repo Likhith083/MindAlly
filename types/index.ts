@@ -1,5 +1,6 @@
 export interface User {
   _id: string;
+  id: string; // Alias for _id for compatibility
   email: string;
   name: string;
   avatar?: string;
@@ -20,6 +21,11 @@ export interface User {
       aiConsent: boolean;
       dataSharing: boolean;
       crisisLogging: boolean;
+    };
+    ai: {
+      provider: 'openai' | 'google';
+      googleApiKey?: string;
+      conversationMemory: boolean;
     };
   };
   createdAt: Date;
@@ -193,6 +199,8 @@ export interface CrisisResponse {
     number: string;
     text?: string;
     website?: string;
+    languages?: string[];
+    description?: string;
   }[];
   actions: {
     call: boolean;

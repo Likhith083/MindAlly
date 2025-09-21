@@ -12,7 +12,6 @@ import {
   X, 
   User, 
   LogOut,
-  Settings,
   Heart,
   BookOpen,
   Target,
